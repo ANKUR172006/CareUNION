@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Care Union — Protein & Supplements</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="cursor" aria-hidden="true">
+      <div class="cursor__dot"></div>
+      <div class="cursor__ring"></div>
+      <div class="cursor__label"></div>
+    </div>
+
+    <div class="bg" aria-hidden="true">
+      <div class="bg__grid"></div>
+      <div class="bg__beams"></div>
+      <div class="bg__grain"></div>
+    </div>
+
+    <div class="loader" role="status" aria-live="polite">
+      <div class="loader__inner">
+        <div class="loader__mark">CARE UNION</div>
+        <div class="loader__sub">LOADING PRODUCTS</div>
+        <div class="loader__meter">
+          <div class="loader__bar"></div>
+        </div>
+        <div class="loader__pct"><span id="pct">0</span></div>
+      </div>
+    </div>
+
+    <main class="page">
+      <section class="hero" data-scene="hero">
+        <div class="hero__canvas">
+          <canvas id="stage" class="stage" aria-hidden="true"></canvas>
+        </div>
+        <div class="hero__content">
+          <div class="kicker">CARE UNION / PROTEIN & SUPPLEMENTS</div>
+          <h1 class="h1">
+            GOOD PROTEIN.
+            <br />
+            SIMPLE CHOICES.
+          </h1>
+          <p class="sub">
+            Everyday protein and supplements for training, recovery, and staying healthy.
+          </p>
+          <div class="ctaRow">
+            <button class="btn btn--primary" data-cursor="SHOP">Shop Products</button>
+            <button class="btn btn--ghost" data-cursor="LOOK">See Details</button>
+          </div>
+          <div class="meta">
+            <div class="meta__item">
+              <div class="meta__label">Best Seller</div>
+              <div class="meta__value">Whey Protein</div>
+            </div>
+            <div class="meta__item">
+              <div class="meta__label">Delivery</div>
+              <div class="meta__value">2–4 Days</div>
+            </div>
+            <div class="meta__item">
+              <div class="meta__label">Rating</div>
+              <div class="meta__value">4.7 / 5 Stars</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero__scrollHint" aria-hidden="true">
+          <div class="hero__scrollLine"></div>
+          <div class="hero__scrollText">Scroll</div>
+        </div>
+      </section>
+
+      <section class="transition" data-scene="shatter">
+        <div class="chapter">
+          <div class="chapter__num">00</div>
+          <div class="chapter__title">ABOUT CARE UNION</div>
+        </div>
+        <h2 class="h2">GOOD PRODUCTS. EASY TO TRUST.</h2>
+        <p class="sub sub--muted">Simple protein and supplements that work for daily life.</p>
+      </section>
+
+      <section class="editorial" data-scene="editorial">
+        <div class="editorial__cols">
+          <div class="chapter">
+            <div class="chapter__num">01</div>
+            <div class="chapter__title">WHY CHOOSE US</div>
+          </div>
+          <div class="editorial__copy">
+            <h2 class="h2">PROTEIN AND VITAMINS. MADE SIMPLE.</h2>
+            <p class="sub sub--muted">
+              Clean labels, real reviews, and clear pricing. No confusing words.
+            </p>
+            <div class="stats">
+              <div class="stat">
+                <div class="stat__num">25</div>
+                <div class="stat__label">Protein (grams)</div>
+              </div>
+              <div class="stat">
+                <div class="stat__num">12+</div>
+                <div class="stat__label">Products</div>
+              </div>
+              <div class="stat">
+                <div class="stat__num">4.7</div>
+                <div class="stat__label">Customer rating</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="orbit" data-scene="orbit">
+        <div class="chapter">
+          <div class="chapter__num">02</div>
+          <div class="chapter__title">WHAT’S INSIDE</div>
+        </div>
+        <div class="orbit__grid">
+          <div class="orbit__headline">
+            <h2 class="h2">SIMPLE INGREDIENTS. GOOD RESULTS.</h2>
+            <p class="sub sub--muted">Tap the cards below to see the product jar change color.</p>
+          </div>
+          <div class="orbit__items">
+            <button class="pill" data-flavor="lime" data-cursor="CHOCOLATE">
+              <span class="pill__title">Chocolate Protein</span>
+              <span class="pill__desc">Smooth taste, easy to mix.</span>
+            </button>
+            <button class="pill" data-flavor="vanilla" data-cursor="VANILLA">
+              <span class="pill__title">Vanilla Protein</span>
+              <span class="pill__desc">Classic, everyday flavor.</span>
+            </button>
+            <button class="pill" data-flavor="cocoa" data-cursor="VEG">
+              <span class="pill__title">Plant Protein</span>
+              <span class="pill__desc">Made from peas and rice.</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="hScroll" data-scene="hscroll">
+        <div class="hScroll__pin">
+          <div class="hScroll__track">
+            <article class="slide">
+              <div class="slide__k">FOR MUSCLE</div>
+              <div class="slide__t">WHEY PROTEIN.</div>
+              <div class="slide__m">Great taste. Mixes well. Trusted daily.</div>
+            </article>
+            <article class="slide">
+              <div class="slide__k">FOR VEG</div>
+              <div class="slide__t">PLANT PROTEIN.</div>
+              <div class="slide__m">Pea + rice. Easy on stomach.</div>
+            </article>
+            <article class="slide">
+              <div class="slide__k">DAILY HEALTH</div>
+              <div class="slide__t">MULTIVITAMINS.</div>
+              <div class="slide__m">One tablet. Everyday support.</div>
+            </article>
+            <article class="slide">
+              <div class="slide__k">FOR ENERGY</div>
+              <div class="slide__t">PRE-WORKOUT.</div>
+              <div class="slide__m">Clean energy. No heavy crash.</div>
+            </article>
+            <article class="slide">
+              <div class="slide__k">BONES + JOINTS</div>
+              <div class="slide__t">FISH OIL.</div>
+              <div class="slide__m">Omega-3. Simple bottle.</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="lab" data-scene="lab">
+        <div class="chapter">
+          <div class="chapter__num">03</div>
+          <div class="chapter__title">FLAVORS</div>
+        </div>
+        <div class="lab__grid">
+          <div class="lab__copy">
+            <h2 class="h2">PICK A TASTE YOU LIKE.</h2>
+            <p class="sub sub--muted">
+              Change the color of the jar using these buttons. All for design only.
+            </p>
+            <div class="chips">
+              <button class="chip chip--active" data-flavor="lime" data-cursor="CHOC">Chocolate</button>
+              <button class="chip" data-flavor="vanilla" data-cursor="VAN">Vanilla</button>
+              <button class="chip" data-flavor="cocoa" data-cursor="PLANT">Plant Green</button>
+            </div>
+          </div>
+          <div class="lab__panel">
+            <div class="glassCard">
+              <div class="glassCard__title">Your Selected Flavor</div>
+              <div class="glassCard__row">
+                <span class="glassCard__k">Name</span>
+                <span class="glassCard__v" id="glowName">Chocolate</span>
+              </div>
+              <div class="glassCard__row">
+                <span class="glassCard__k">Scoops per pack</span>
+                <span class="glassCard__v">30 Servings</span>
+              </div>
+              <div class="glassCard__row">
+                <span class="glassCard__k">Protein per scoop</span>
+                <span class="glassCard__v">25g</span>
+              </div>
+              <div class="glassCard__note">You can try Plant Protein in a different color too.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="proof" data-scene="proof">
+        <div class="chapter">
+          <div class="chapter__num">04</div>
+          <div class="chapter__title">WHY CARE UNION</div>
+        </div>
+        <div class="proof__stack">
+          <div class="panel" data-cursor="PROOF">
+            <div class="panel__t">LABEL IS CLEAR.</div>
+            <div class="panel__m">Everything written in simple words.</div>
+          </div>
+          <div class="panel" data-cursor="PROOF">
+            <div class="panel__t">MIXES EASY.</div>
+            <div class="panel__m">No lumps. Just smooth drink.</div>
+          </div>
+          <div class="panel" data-cursor="PROOF">
+            <div class="panel__t">REAL CUSTOMERS.</div>
+            <div class="panel__m">Rating 4.7 / 5. Good for daily use.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="shop" data-scene="shop">
+        <div class="chapter">
+          <div class="chapter__num">05</div>
+          <div class="chapter__title">SHOP PRODUCTS</div>
+        </div>
+        <div class="shop__head">
+          <div class="shop__copy">
+            <h2 class="h2">PRODUCTS. SIMPLE CARDS.</h2>
+            <p class="sub sub--muted">Demo product cards with demo images and demo prices. No real checkout.</p>
+          </div>
+          <div class="shop__tabs" aria-hidden="true">
+            <div class="tab tab--active">All</div>
+            <div class="tab">Protein</div>
+            <div class="tab">Vitamins</div>
+            <div class="tab">Recovery</div>
+          </div>
+        </div>
+        <div class="shop__grid" id="shopGrid"></div>
+      </section>
+
+      <section class="gallery" data-scene="gallery">
+        <div class="chapter">
+          <div class="chapter__num">06</div>
+          <div class="chapter__title">PRODUCT PHOTOS</div>
+        </div>
+        <div class="gallery__top">
+          <div class="gallery__copy">
+            <h2 class="h2">PACKAGING AND MORE.</h2>
+            <p class="sub sub--muted">Demo images so the site looks like a real shop.</p>
+          </div>
+          <div class="gallery__badges" aria-hidden="true">
+            <div class="badge">Whey Protein</div>
+            <div class="badge">Multivitamin</div>
+            <div class="badge">Fish Oil</div>
+          </div>
+        </div>
+        <div class="gallery__grid" id="galleryGrid" aria-label="Demo product imagery"></div>
+        <div class="film" aria-hidden="true">
+          <div class="film__track" id="filmTrack"></div>
+        </div>
+      </section>
+
+      <section class="facts" data-scene="facts">
+        <div class="chapter">
+          <div class="chapter__num">07</div>
+          <div class="chapter__title">NUTRITION INFO</div>
+        </div>
+        <div class="facts__grid">
+          <div class="facts__copy">
+            <h2 class="h2">SIMPLE NUTRITION TABLE.</h2>
+            <p class="sub sub--muted">All numbers are demo. A simple table you can understand.</p>
+            <div class="facts__mini" id="factsMini"></div>
+          </div>
+          <div class="facts__panel">
+            <div class="factCard" id="factsCard" data-cursor="TABLE"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="reviews" data-scene="reviews">
+        <div class="chapter">
+          <div class="chapter__num">08</div>
+          <div class="chapter__title">CUSTOMER WORDS</div>
+        </div>
+        <div class="reviews__wall" aria-hidden="true">
+          <div class="reviewRow" id="reviewsRowA"></div>
+          <div class="reviewRow reviewRow--alt" id="reviewsRowB"></div>
+        </div>
+        <div class="reviews__copy">
+          <h2 class="h2">PEOPLE LIKE IT. DAILY USE.</h2>
+          <p class="sub sub--muted">Simple quotes that move across the screen.</p>
+        </div>
+      </section>
+
+      <section class="cart" data-scene="cart">
+        <div class="chapter">
+          <div class="chapter__num">09</div>
+          <div class="chapter__title">YOUR CART</div>
+        </div>
+        <div class="cart__grid">
+          <div class="cart__items" id="cartItems"></div>
+          <div class="cart__summary" id="cartSummary"></div>
+        </div>
+      </section>
+
+      <section class="checkout" data-scene="checkout">
+        <div class="chapter">
+          <div class="chapter__num">10</div>
+          <div class="chapter__title">CHECKOUT (DEMO)</div>
+        </div>
+        <div class="checkout__grid">
+          <div class="checkout__form">
+            <h2 class="h2">ENTER DETAILS TO ORDER.</h2>
+            <p class="sub sub--muted">Just a UI. No real payment. No card image.</p>
+
+            <div class="formBlock">
+              <div class="formTitle">Delivery Address</div>
+              <div class="formRow">
+                <label class="field">
+                  <span class="field__label">Full Name</span>
+                  <input class="field__input" type="text" placeholder="Your name" />
+                </label>
+                <label class="field">
+                  <span class="field__label">Phone</span>
+                  <input class="field__input" type="tel" placeholder="Mobile number" />
+                </label>
+              </div>
+              <label class="field">
+                <span class="field__label">Address Line</span>
+                <input class="field__input" type="text" placeholder="House, Street, Area" />
+              </label>
+              <div class="formRow">
+                <label class="field">
+                  <span class="field__label">City</span>
+                  <input class="field__input" type="text" placeholder="City" />
+                </label>
+                <label class="field">
+                  <span class="field__label">PIN Code</span>
+                  <input class="field__input" type="text" placeholder="PIN" />
+                </label>
+              </div>
+            </div>
+
+            <div class="formBlock">
+              <div class="formTitle">Choose Delivery</div>
+              <div class="optionList">
+                <label class="option">
+                  <input type="radio" name="delivery" checked />
+                  <div class="option__box"></div>
+                  <div class="option__info">
+                    <div class="option__t">Standard (2–4 Days)</div>
+                    <div class="option__m">Free delivery over ₹1499</div>
+                  </div>
+                  <div class="option__amt">₹0</div>
+                </label>
+                <label class="option">
+                  <input type="radio" name="delivery" />
+                  <div class="option__box"></div>
+                  <div class="option__info">
+                    <div class="option__t">Fast (Next Day)</div>
+                    <div class="option__m">If ordered before 6 PM</div>
+                  </div>
+                  <div class="option__amt">₹99</div>
+                </label>
+              </div>
+            </div>
+
+            <div class="formBlock">
+              <div class="formTitle">Payment (Demo Only)</div>
+              <div class="optionList">
+                <label class="option">
+                  <input type="radio" name="pay" checked />
+                  <div class="option__box"></div>
+                  <div class="option__info">
+                    <div class="option__t">UPI</div>
+                    <div class="option__m">Pay using any UPI app</div>
+                  </div>
+                </label>
+                <label class="option">
+                  <input type="radio" name="pay" />
+                  <div class="option__box"></div>
+                  <div class="option__info">
+                    <div class="option__t">Net Banking</div>
+                    <div class="option__m">Online bank transfer (demo)</div>
+                  </div>
+                </label>
+                <label class="option">
+                  <input type="radio" name="pay" />
+                  <div class="option__box"></div>
+                  <div class="option__info">
+                    <div class="option__t">Cash on Delivery</div>
+                    <div class="option__m">Pay when you receive (demo)</div>
+                  </div>
+                </label>
+                <label class="option">
+                  <input type="radio" name="pay" />
+                  <div class="option__box"></div>
+                  <div class="option__info">
+                    <div class="option__t">Wallet</div>
+                    <div class="option__m">Wallet balance (demo)</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="checkout__cta">
+              <button class="btn btn--primary" data-cursor="PLACE">Place Order (Demo)</button>
+              <div class="fine">No real payment. This UI is only for demo design.</div>
+            </div>
+          </div>
+          <aside class="checkout__bill" id="checkoutBill"></aside>
+        </div>
+      </section>
+
+      <section class="close" data-scene="close">
+        <div class="close__inner">
+          <div class="close__mark">CARE UNION</div>
+          <h2 class="h2">GOOD PROTEIN. GOOD DAILY HEALTH.</h2>
+          <div class="ctaRow">
+            <button class="btn btn--primary" data-cursor="SHOP">Shop Products</button>
+            <button class="btn btn--ghost" data-cursor="CALL">Contact Us</button>
+          </div>
+          <div class="close__fine">Demo website UI. No real store logic.</div>
+        </div>
+      </section>
+
+      <footer class="footer" data-scene="footer">
+        <div class="footer__grid">
+          <div>
+            <div class="footer__brand">CARE UNION</div>
+            <p class="footer__text">Protein and supplements. Simple design. Daily use products.</p>
+          </div>
+          <div class="footer__col">
+            <div class="footer__head">Shop</div>
+            <ul class="footer__list">
+              <li>Whey Protein</li>
+              <li>Plant Protein</li>
+              <li>Multivitamins</li>
+              <li>Fish Oil</li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <div class="footer__head">Help</div>
+            <ul class="footer__list">
+              <li>Delivery Info</li>
+              <li>Returns</li>
+              <li>FAQs</li>
+              <li>Contact</li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <div class="footer__head">Contact</div>
+            <ul class="footer__list">
+              <li>hello@careunion.demo</li>
+              <li>+91 98765 43210</li>
+              <li>Mon–Sat, 10 AM to 7 PM</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__fine">© Care Union — Demo UI design. All products and prices are demo.</div>
+      </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
