@@ -1322,7 +1322,13 @@ section{
   .checkout__grid{grid-template-columns:1.35fr .9fr;gap:20px}
   .footer__grid{grid-template-columns:1.6fr 1fr 1fr 1fr;gap:28px;align-items:start}
 }
+
 @media (max-width:860px){
+  section{padding:clamp(18px,4vw,48px)}
+  .hero{padding-top:clamp(18px,4vw,48px)}
+  .h1{letter-spacing:-.035em}
+  .h2{letter-spacing:-.025em}
+  .ctaRow .btn{flex:1 1 auto;text-align:center}
   .productCard{grid-column:span 6}
   .cartRow{
     grid-template-columns:88px 1fr;
@@ -1331,23 +1337,232 @@ section{
   .cartRow__qty,.cartRow__price{grid-column:2 / -1;text-align:left}
   .cartRow__price{margin-top:2px}
   .formRow{grid-template-columns:1fr}
+  .shop__tabs{width:100%;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .shop__tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto}
+  .gallery__badges{width:100%;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .gallery__badges::-webkit-scrollbar{display:none}
+  .badge{flex:0 0 auto}
+  .footer__grid{gap:20px}
+  .glassCard__preview{aspect-ratio:16/10}
+  .slide{min-height:calc(100svh - clamp(24px,6vw,80px))}
 }
+
+@media (max-width:640px){
+  section{padding:18px 16px}
+  .hero{padding-top:18px;min-height:92svh}
+  .hero__scrollHint{display:none}
+  .kicker{font-size:11px;letter-spacing:.18em}
+  .h1{font-size:clamp(38px,11vw,64px);line-height:.96}
+  .h2{font-size:clamp(24px,7vw,40px)}
+  .sub{font-size:13px;line-height:1.55}
+  .chapter{gap:8px;margin-bottom:12px}
+  .chapter__num{font-size:48px}
+  .chapter__title{font-size:11px;letter-spacing:.18em}
+  .meta{width:100%;gap:10px}
+  .meta__item{padding:12px;border-radius:16px}
+  .stats{gap:10px}
+  .stat{padding:12px 12px 10px;border-radius:16px}
+  .stat__num{font-size:42px}
+  .pill{padding:11px 12px 11px 11px;border-radius:20px;gap:12px}
+  .pill__thumb{flex:0 0 60px;width:60px;height:60px;border-radius:15px}
+  .pill__title{font-size:14px}
+  .pill__desc{font-size:11px}
+  .chips{gap:8px;margin-top:12px}
+  .chip{padding:9px 12px;font-size:12px}
+  .glassCard{padding:14px;border-radius:24px}
+  .glassCard__preview{aspect-ratio:4/3;border-radius:18px;margin-bottom:12px}
+  .glassCard__title{font-size:14px;margin-bottom:8px}
+  .glassCard__row{padding:9px 0}
+  .proof__stack{width:100%;gap:10px}
+  .panel{grid-template-columns:1fr;gap:12px;padding:12px;border-radius:22px}
+  .panel__img{aspect-ratio:16/9;max-height:170px;border-radius:16px}
+  .panel__t{font-size:clamp(18px,5vw,26px)}
+  .panel__m{font-size:12px;margin-top:8px}
+  .shop__head{gap:12px}
+  .shop__grid{gap:12px}
+  .productCard{grid-column:span 6;border-radius:22px}
+  .productCard__media{aspect-ratio:4/4.5}
+  .productCard__badge{left:10px;top:10px;padding:6px 10px;font-size:10px}
+  .productCard__body{padding:12px 12px 14px;gap:8px}
+  .productCard__name{font-size:14px}
+  .productCard__size{font-size:11px}
+  .productCard__price{font-size:16px}
+  .productCard__old{font-size:12px}
+  .productCard__rating{font-size:11px}
+  .gallery__grid{width:100%;gap:10px}
+  .galleryCard{min-height:200px;border-radius:22px}
+  .galleryCard__meta{left:12px;right:12px;bottom:12px;gap:10px;flex-direction:column;align-items:flex-start}
+  .galleryCard__tag{align-self:flex-start;padding:6px 10px;font-size:10px}
+  .film{border-radius:22px;padding:10px 0}
+  .film__track{gap:10px;padding:0 10px}
+  .film__frame{width:220px;height:135px;border-radius:14px}
+  .facts__mini{gap:8px;width:100%}
+  .miniStat{padding:10px 10px 8px;border-radius:14px}
+  .miniStat__num{font-size:34px}
+  .miniStat__label{font-size:10px;margin-top:6px}
+  .factCard{padding:14px;border-radius:22px}
+  .factCard__title{font-size:14px}
+  .compare__row{grid-template-columns:1.1fr .95fr .95fr;padding:10px 10px;font-size:11px}
+  .pillList{gap:8px}
+  .pillTag{padding:8px 10px;font-size:10px}
+  .cart__grid{width:100%;gap:12px}
+  .cart__items{gap:8px}
+  .cartRow{grid-template-columns:76px 1fr;padding:10px;border-radius:18px;gap:10px}
+  .cartRow__thumb{grid-row:span 2;border-radius:14px}
+  .cartRow__name{font-size:13px}
+  .cartRow__size{font-size:11px;margin-top:4px}
+  .cartRow__qty,.cartRow__price{grid-column:2 / -1;text-align:left}
+  .cartRow__qty{font-size:12px}
+  .cartRow__price{font-size:14px;margin-top:0}
+  .summaryBox{padding:14px;border-radius:22px}
+  .summaryBox__title{font-size:14px;margin-bottom:10px}
+  .summaryBox__row{padding:9px 0;font-size:12px}
+  .summaryBox__row--total{padding-top:12px;font-size:14px}
+  .checkout__form{width:100%}
+  .formBlock{margin-top:12px;padding:12px;border-radius:20px}
+  .formTitle{font-size:13px;margin-bottom:8px}
+  .field__input{padding:11px 12px;border-radius:14px;font-size:13px;min-height:44px;-webkit-appearance:none;appearance:none}
+  .option{grid-template-columns:20px 22px 1fr;padding:10px 12px;border-radius:16px;gap:8px;min-height:44px;align-items:center}
+  .option__box{width:22px;height:22px;border-radius:7px}
+  .option__t{font-size:13px}
+  .option__m{font-size:11px;margin-top:3px}
+  .option__amt{grid-column:3 / -1;text-align:left;margin-top:2px;font-size:13px}
+  .checkout__cta{margin-top:14px;gap:8px}
+  .btn{padding:13px 16px;min-height:44px;font-size:13px;-webkit-tap-highlight-color:transparent}
+  .btn--primary{width:100%}
+  .checkout__bill{width:100%}
+  .billBox{position:static;padding:14px;border-radius:22px}
+  .billBox__head{font-size:14px;margin-bottom:10px}
+  .billBox__list{gap:6px;margin-bottom:6px}
+  .billBox__row{padding:7px 0;font-size:12px}
+  .billBox__row--total{padding-top:10px;font-size:14px}
+  .close__inner{width:100%}
+  .footer{padding:28px 16px;margin-top:12px}
+  .footer__grid{width:100%;gap:18px}
+  .footer__brand{font-size:13px;letter-spacing:.18em}
+  .footer__text{font-size:12px;margin-top:8px;line-height:1.6}
+  .footer__head{font-size:11px;letter-spacing:.10em;margin-bottom:8px}
+  .footer__list{gap:7px;font-size:12px}
+  .footer__fine{width:100%;font-size:11px;margin-top:18px;line-height:1.6}
+  .reviews__wall{border-radius:22px;padding:14px 0}
+  .reviewRow{gap:10px;padding:8px 10px}
+  .review{padding:9px 12px;font-size:11px}
+  .hScroll__track{padding:16px}
+  .slide{width:82vw;padding:16px 16px;border-radius:22px}
+  .slide__t{font-size:clamp(20px,6vw,32px)}
+  .loader__inner{width:min(520px,92vw);padding:22px 18px;border-radius:22px}
+  .loader__mark{font-size:12px;letter-spacing:.16em}
+  .loader__sub{font-size:22px;margin-top:10px}
+  .loader__meter{height:8px;margin-top:14px}
+  .loader__pct{font-size:52px;margin-top:12px}
+}
+
 @media (max-width:520px){
   .meta{grid-template-columns:1fr;gap:10px}
   .stats{grid-template-columns:1fr;gap:10px}
   .slide{width:86vw}
   .galleryCard--wide,.galleryCard--mid{grid-column:span 12}
-  .galleryCard--tall{grid-column:span 12;min-height:360px}
+  .galleryCard--tall{grid-column:span 12;min-height:280px}
   .galleryCard--small{grid-column:span 12}
   .facts__mini{grid-template-columns:1fr}
   .productCard{grid-column:span 12}
-  .option{grid-template-columns:20px 22px 1fr}
-  .option__amt{grid-column:3 / -1;text-align:left;margin-top:2px}
   .cartRow__thumb{grid-row:span 2}
   .panel{grid-template-columns:1fr;gap:12px}
   .panel__img{aspect-ratio:16/10;max-height:180px}
   .pill__thumb{flex:0 0 56px;width:56px;height:56px;border-radius:14px}
+  .h1{font-size:clamp(34px,12vw,58px)}
 }
+
+@media (max-width:420px){
+  section{padding:16px 14px}
+  .hero{padding-top:16px}
+  .kicker{font-size:10px;letter-spacing:.16em}
+  .h1{font-size:clamp(30px,12vw,48px);line-height:.97}
+  .h2{font-size:clamp(22px,7.5vw,34px)}
+  .sub{font-size:12.5px}
+  .chapter__num{font-size:42px}
+  .chapter__title{font-size:10px;letter-spacing:.16em}
+  .meta__item{padding:11px 10px;border-radius:14px}
+  .meta__label{font-size:10px;letter-spacing:.14em}
+  .stat{padding:11px 10px 9px;border-radius:14px}
+  .stat__num{font-size:36px}
+  .stat__label{font-size:11px}
+  .pill{padding:10px 10px 10px 10px;border-radius:18px;gap:10px}
+  .pill__thumb{flex:0 0 52px;width:52px;height:52px;border-radius:13px}
+  .pill__title{font-size:13px}
+  .pill__desc{font-size:11px;line-height:1.35}
+  .chip{padding:8px 11px;font-size:11.5px;min-height:38px}
+  .glassCard{padding:12px;border-radius:20px}
+  .glassCard__preview{aspect-ratio:4/3;border-radius:16px}
+  .glassCard__note{font-size:11px}
+  .panel{padding:11px;border-radius:20px}
+  .panel__img{border-radius:14px;max-height:160px}
+  .panel__m{font-size:11.5px}
+  .productCard__badge{padding:5px 9px;font-size:9.5px;letter-spacing:.10em}
+  .productCard{border-radius:20px}
+  .productCard__body{padding:11px 11px 13px;gap:7px}
+  .productCard__name{font-size:13.5px}
+  .productCard__btn{min-height:42px;padding:11px 14px;font-size:12.5px}
+  .galleryCard{border-radius:20px;min-height:180px}
+  .galleryCard--tall{min-height:260px}
+  .galleryCard__meta{left:10px;right:10px;bottom:10px}
+  .galleryCard__title{font-size:13px}
+  .galleryCard__tag{font-size:9.5px;padding:6px 9px}
+  .film{border-radius:20px;padding:9px 0}
+  .film__frame{width:195px;height:120px;border-radius:12px}
+  .factCard{padding:12px;border-radius:20px}
+  .factCard__serving{font-size:11px}
+  .factRow{padding:8px 0;font-size:11.5px}
+  .compare__row{padding:9px 9px;font-size:10.5px;gap:8px}
+  .pillTag{padding:7px 9px;font-size:9.5px;letter-spacing:.10em}
+  .miniStat{padding:9px 9px 7px;border-radius:12px}
+  .miniStat__num{font-size:30px}
+  .miniStat__label{font-size:9.5px;margin-top:5px}
+  .cartRow{padding:9px;border-radius:16px;gap:9px}
+  .cartRow{grid-template-columns:68px 1fr}
+  .cartRow__name{font-size:12.5px}
+  .summaryBox{padding:12px;border-radius:20px}
+  .billBox{padding:12px;border-radius:20px}
+  .billBox__row{font-size:11.5px;padding:6px 0}
+  .formBlock{padding:11px;border-radius:18px;margin-top:10px}
+  .formTitle{font-size:12.5px}
+  .field__input{padding:10px 11px;min-height:42px;border-radius:13px;font-size:12.5px}
+  .option{padding:9px 10px;border-radius:14px;min-height:42px;gap:7px}
+  .option__box{width:21px;height:21px;border-radius:6px}
+  .option__t{font-size:12.5px}
+  .btn{padding:12px 14px;min-height:42px;font-size:12.5px;border-radius:999px}
+  .slide{padding:14px;border-radius:20px;width:84vw}
+  .slide__k{font-size:11px;letter-spacing:.18em}
+  .slide__m{font-size:12px;margin-top:10px}
+  .loader__inner{padding:18px 16px;border-radius:20px}
+  .loader__sub{font-size:19px;margin-top:8px}
+  .loader__meter{height:7px;margin-top:12px}
+  .loader__pct{font-size:44px;margin-top:10px}
+  .reviews__wall{padding:12px 0;border-radius:20px}
+  .reviewRow{padding:7px 8px;gap:8px}
+  .review{padding:8px 10px;font-size:10.5px}
+}
+
+@media (max-width:360px){
+  section{padding:14px 12px}
+  .h1{font-size:28px}
+  .h2{font-size:20px}
+  .pill__thumb{flex:0 0 48px;width:48px;height:48px;border-radius:12px}
+  .pill{padding:9px;gap:9px;border-radius:16px}
+  .stat__num{font-size:32px}
+  .chapter__num{font-size:38px}
+  .btn{font-size:12px;padding:11px 13px;min-height:40px}
+  .productCard__price{font-size:15px}
+}
+
+@media (hover:none) and (pointer:coarse){
+  .btn:active,.pill:active,.panel:active,.chip:active,.productCard:active,.option:active,.galleryCard:active{
+    transform:scale(.985);
+  }
+  .btn::after{display:none}
+}
+
 @media (prefers-reduced-motion:reduce){
   .bg__beams,.hero__scrollLine,.reviewRow,.film__track{animation:none}
   .btn,.pill,.panel,.chip,.productCard,.option{transition:none}

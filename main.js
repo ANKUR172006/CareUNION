@@ -9,6 +9,9 @@ gsap?.registerPlugin?.(ScrollTrigger);
 
 const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(pointer: fine)").matches;
+const isTouch = !finePointer || "ontouchstart" in window || navigator.maxTouchPoints > 0;
+const isSmallMobile = window.innerWidth < 480;
+const isMobile = window.innerWidth < 768;
 
 const loader = $(".loader");
 const pctEl = $("#pct");
@@ -87,7 +90,7 @@ if (finePointer) {
 
 const LenisCtor = window.Lenis;
 const lenis =
-  prefersReduced || !LenisCtor
+  prefersReduced || isTouch || !LenisCtor
     ? null
     : new LenisCtor({
       duration: 1.15,
@@ -109,8 +112,9 @@ if (lenis) {
 }
 
 const canvas = $("#stage");
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: !isSmallMobile, alpha: true, powerPreference: isMobile ? "default" : "high-performance" });
+const targetPixelRatio = isSmallMobile ? Math.min(window.devicePixelRatio, 1.5) : isMobile ? Math.min(window.devicePixelRatio, 1.75) : Math.min(window.devicePixelRatio, 2);
+renderer.setPixelRatio(targetPixelRatio);
 renderer.setSize(state.size.w, state.size.h, false);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
@@ -231,7 +235,13 @@ jar.add(coreGlow);
 jar.rotation.y = -0.35;
 jar.position.y = -0.1;
 
-const particleCount = prefersReduced ? 600 : 1800;
+const particleCount = prefersReduced
+  ? 400
+  : isSmallMobile
+  ? 500
+  : isMobile
+  ? 800
+  : 1800;
 const pGeo = new THREE.BufferGeometry();
 const pPos = new Float32Array(particleCount * 3);
 const pSeed = new Float32Array(particleCount);
@@ -1007,7 +1017,9 @@ function resize() {
   state.size.h = window.innerHeight;
   camera.aspect = state.size.w / state.size.h;
   camera.updateProjectionMatrix();
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  const w = window.innerWidth;
+  const pr = w < 480 ? Math.min(window.devicePixelRatio, 1.5) : w < 768 ? Math.min(window.devicePixelRatio, 1.75) : Math.min(window.devicePixelRatio, 2);
+  renderer.setPixelRatio(pr);
   renderer.setSize(state.size.w, state.size.h, false);
   updateH();
   ScrollTrigger.refresh();
