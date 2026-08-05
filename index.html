@@ -124,16 +124,25 @@
           </div>
           <div class="orbit__items">
             <button class="pill" data-flavor="lime" data-cursor="CHOCOLATE">
-              <span class="pill__title">Chocolate Protein</span>
-              <span class="pill__desc">Smooth taste, easy to mix.</span>
+              <span class="pill__thumb" aria-hidden="true"></span>
+              <span class="pill__copy">
+                <span class="pill__title">Chocolate Protein</span>
+                <span class="pill__desc">Smooth taste, easy to mix.</span>
+              </span>
             </button>
             <button class="pill" data-flavor="vanilla" data-cursor="VANILLA">
-              <span class="pill__title">Vanilla Protein</span>
-              <span class="pill__desc">Classic, everyday flavor.</span>
+              <span class="pill__thumb" aria-hidden="true"></span>
+              <span class="pill__copy">
+                <span class="pill__title">Vanilla Protein</span>
+                <span class="pill__desc">Classic, everyday flavor.</span>
+              </span>
             </button>
             <button class="pill" data-flavor="cocoa" data-cursor="VEG">
-              <span class="pill__title">Plant Protein</span>
-              <span class="pill__desc">Made from peas and rice.</span>
+              <span class="pill__thumb" aria-hidden="true"></span>
+              <span class="pill__copy">
+                <span class="pill__title">Plant Protein</span>
+                <span class="pill__desc">Made from peas and rice.</span>
+              </span>
             </button>
           </div>
         </div>
@@ -142,27 +151,32 @@
       <section class="hScroll" data-scene="hscroll">
         <div class="hScroll__pin">
           <div class="hScroll__track">
-            <article class="slide">
+            <article class="slide" data-slide="whey">
+              <div class="slide__bg" aria-hidden="true"></div>
               <div class="slide__k">FOR MUSCLE</div>
               <div class="slide__t">WHEY PROTEIN.</div>
               <div class="slide__m">Great taste. Mixes well. Trusted daily.</div>
             </article>
-            <article class="slide">
+            <article class="slide" data-slide="plant">
+              <div class="slide__bg" aria-hidden="true"></div>
               <div class="slide__k">FOR VEG</div>
               <div class="slide__t">PLANT PROTEIN.</div>
               <div class="slide__m">Pea + rice. Easy on stomach.</div>
             </article>
-            <article class="slide">
+            <article class="slide" data-slide="multi">
+              <div class="slide__bg" aria-hidden="true"></div>
               <div class="slide__k">DAILY HEALTH</div>
               <div class="slide__t">MULTIVITAMINS.</div>
               <div class="slide__m">One tablet. Everyday support.</div>
             </article>
-            <article class="slide">
+            <article class="slide" data-slide="pre">
+              <div class="slide__bg" aria-hidden="true"></div>
               <div class="slide__k">FOR ENERGY</div>
               <div class="slide__t">PRE-WORKOUT.</div>
               <div class="slide__m">Clean energy. No heavy crash.</div>
             </article>
-            <article class="slide">
+            <article class="slide" data-slide="fish">
+              <div class="slide__bg" aria-hidden="true"></div>
               <div class="slide__k">BONES + JOINTS</div>
               <div class="slide__t">FISH OIL.</div>
               <div class="slide__m">Omega-3. Simple bottle.</div>
@@ -190,6 +204,7 @@
           </div>
           <div class="lab__panel">
             <div class="glassCard">
+              <div class="glassCard__preview" aria-hidden="true" id="glassPreview"></div>
               <div class="glassCard__title">Your Selected Flavor</div>
               <div class="glassCard__row">
                 <span class="glassCard__k">Name</span>
@@ -215,17 +230,26 @@
           <div class="chapter__title">WHY CARE UNION</div>
         </div>
         <div class="proof__stack">
-          <div class="panel" data-cursor="PROOF">
-            <div class="panel__t">LABEL IS CLEAR.</div>
-            <div class="panel__m">Everything written in simple words.</div>
+          <div class="panel" data-cursor="PROOF" data-proof="label">
+            <div class="panel__img" aria-hidden="true"></div>
+            <div class="panel__body">
+              <div class="panel__t">LABEL IS CLEAR.</div>
+              <div class="panel__m">Everything written in simple words.</div>
+            </div>
           </div>
-          <div class="panel" data-cursor="PROOF">
-            <div class="panel__t">MIXES EASY.</div>
-            <div class="panel__m">No lumps. Just smooth drink.</div>
+          <div class="panel" data-cursor="PROOF" data-proof="mix">
+            <div class="panel__img" aria-hidden="true"></div>
+            <div class="panel__body">
+              <div class="panel__t">MIXES EASY.</div>
+              <div class="panel__m">No lumps. Just smooth drink.</div>
+            </div>
           </div>
-          <div class="panel" data-cursor="PROOF">
-            <div class="panel__t">REAL CUSTOMERS.</div>
-            <div class="panel__m">Rating 4.7 / 5. Good for daily use.</div>
+          <div class="panel" data-cursor="PROOF" data-proof="stars">
+            <div class="panel__img" aria-hidden="true"></div>
+            <div class="panel__body">
+              <div class="panel__t">REAL CUSTOMERS.</div>
+              <div class="panel__m">Rating 4.7 / 5. Good for daily use.</div>
+            </div>
           </div>
         </div>
       </section>

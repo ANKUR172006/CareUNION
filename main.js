@@ -260,6 +260,13 @@ scene.add(particles);
 
 const clock = new THREE.Clock();
 
+let glassPreviewEl = null;
+const glassPreviewImgData = {
+  lime: { prompt: "Product preview of matte black chocolate protein jar with green accent, studio light, dark background, realistic, no text, no watermark", size: "landscape_4_3" },
+  vanilla: { prompt: "Product preview of vanilla cream protein jar with soft light accents, dark studio background, realistic, no text, no watermark", size: "landscape_4_3" },
+  cocoa: { prompt: "Product preview of soft green plant protein jar, botanical subtle detail, dark background, realistic, no text, no watermark", size: "landscape_4_3" },
+};
+
 function setFlavor(key) {
   const f = flavors[key] || flavors.lime;
   state.flavor = key;
@@ -272,6 +279,10 @@ function setFlavor(key) {
   labelMat.map = makeLabelTexture(f.label, f.glow);
   labelMat.needsUpdate = true;
   $("#glowName").textContent = f.name;
+
+  if (glassPreviewEl && glassPreviewImgData[key]) {
+    glassPreviewEl.style.backgroundImage = `url("${imgUrl(glassPreviewImgData[key].prompt, glassPreviewImgData[key].size)}")`;
+  }
 
   gsap.to(coreGlowMat, { opacity: 0.24, duration: 0.22, yoyo: true, repeat: 1, ease: "power2.out" });
 }
@@ -309,6 +320,59 @@ function inr(n) {
 }
 
 function hydrateDemo() {
+  const slideImgs = {
+    whey: {
+      size: "portrait_4_3",
+      prompt: "Cinematic product photo of matte black whey protein jar with subtle green rim light, dark moody studio background, soft spotlight, realistic 3d render style, no readable text, no watermark",
+    },
+    plant: {
+      size: "portrait_4_3",
+      prompt: "Cinematic product photo of soft matte green plant protein jar, botanical subtle accents, dark studio background, natural soft light, realistic, no readable text, no watermark",
+    },
+    multi: {
+      size: "portrait_4_3",
+      prompt: "Cinematic product photo of clean white multivitamin bottle with subtle green accent line, spilled tablets arranged around, dark stone surface, soft studio light, realistic, no readable text, no watermark",
+    },
+    pre: {
+      size: "portrait_4_3",
+      prompt: "Cinematic product photo of bright energy pre-workout powder jar with electric green glow, dark background, powder particles in air, dynamic lighting, realistic, no readable text, no watermark",
+    },
+    fish: {
+      size: "portrait_4_3",
+      prompt: "Cinematic product photo of amber glass fish oil softgel bottle with golden capsules scattered, dark marble surface, warm soft light, realistic, no readable text, no watermark",
+    },
+  };
+
+  const proofImgs = {
+    label: {
+      size: "square_hd",
+      prompt: "Close-up product detail shot of clean supplement label with minimal typography and thin green divider line, soft shadows, macro focus, realistic, no readable text, no watermark",
+    },
+    mix: {
+      size: "square_hd",
+      prompt: "Product photo of perfectly smooth protein shake in a clear glass shaker, no lumps, light condensation, dark table, soft reflections, realistic, no text, no watermark",
+    },
+    stars: {
+      size: "square_hd",
+      prompt: "5 glowing lime green neon stars rating on dark background, soft glow, top down view, scattered subtle product package blur behind, realistic, no text, no watermark",
+    },
+  };
+
+  const pillImgs = {
+    lime: {
+      size: "square",
+      prompt: "Mini product thumbnail of chocolate whey protein jar top view, matte black with green accent, dark background, square crop, realistic, no text, no watermark",
+    },
+    vanilla: {
+      size: "square",
+      prompt: "Mini product thumbnail of vanilla protein jar, soft cream colored lid, subtle dark bottle, square crop, realistic, no text, no watermark",
+    },
+    cocoa: {
+      size: "square",
+      prompt: "Mini product thumbnail of plant protein jar, soft green matte finish, botanical leaf accent, square crop, realistic, no text, no watermark",
+    },
+  };
+
   const demo = {
     products: [
       {
@@ -535,6 +599,32 @@ function hydrateDemo() {
       },
     ],
   };
+
+  $$(".slide").forEach((s) => {
+    const key = s.getAttribute("data-slide");
+    const cfg = slideImgs[key];
+    const bg = $(".slide__bg", s);
+    if (bg && cfg) bg.style.backgroundImage = `url("${imgUrl(cfg.prompt, cfg.size)}")`;
+  });
+
+  $$(".panel").forEach((p) => {
+    const key = p.getAttribute("data-proof");
+    const cfg = proofImgs[key];
+    const img = $(".panel__img", p);
+    if (img && cfg) img.style.backgroundImage = `url("${imgUrl(cfg.prompt, cfg.size)}")`;
+  });
+
+  $$(".pill").forEach((p) => {
+    const key = p.getAttribute("data-flavor");
+    const cfg = pillImgs[key];
+    const thumb = $(".pill__thumb", p);
+    if (thumb && cfg) thumb.style.backgroundImage = `url("${imgUrl(cfg.prompt, cfg.size)}")`;
+  });
+
+  glassPreviewEl = $("#glassPreview");
+  if (glassPreviewEl) {
+    glassPreviewEl.style.backgroundImage = `url("${imgUrl(glassPreviewImgData.lime.prompt, glassPreviewImgData.lime.size)}")`;
+  }
 
   const shopGrid = $("#shopGrid");
   if (shopGrid) {

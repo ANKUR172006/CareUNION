@@ -347,13 +347,13 @@ section{
 }
 .pill{
   display:flex;
-  justify-content:space-between;
+  justify-content:flex-start;
   gap:14px;
   align-items:center;
   width:100%;
   text-align:left;
   border-radius:22px;
-  padding:14px 16px;
+  padding:12px 14px 12px 12px;
   border:1px solid rgba(255,255,255,.10);
   background:rgba(16,16,16,.28);
   backdrop-filter:blur(12px);
@@ -365,6 +365,17 @@ section{
   border-color:rgba(198,255,0,.35);
   background:rgba(198,255,0,.06);
 }
+.pill__thumb{
+  flex:0 0 68px;
+  width:68px;
+  height:68px;
+  border-radius:16px;
+  background-size:cover;
+  background-position:center;
+  border:1px solid rgba(255,255,255,.08);
+  filter:contrast(1.04) brightness(.95);
+}
+.pill__copy{display:flex;flex-direction:column;gap:4px;flex:1}
 .pill__title{
   font-family:"Space Grotesk",Inter,sans-serif;
   font-weight:600;
@@ -389,6 +400,7 @@ section{
   will-change:transform;
 }
 .slide{
+  position:relative;
   width:min(76vw,520px);
   min-height:calc(100svh - clamp(36px,8vw,140px));
   border-radius:28px;
@@ -400,13 +412,33 @@ section{
   display:flex;
   flex-direction:column;
   justify-content:flex-end;
+  overflow:hidden;
 }
+.slide__bg{
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-position:center;
+  opacity:.55;
+  filter:contrast(1.05) brightness(.82) saturate(1.1);
+  transform:scale(1.04);
+}
+.slide::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(600px 360px at 25% 20%,rgba(198,255,0,.10),transparent 55%),
+    linear-gradient(to top,rgba(5,5,5,.92) 0%,rgba(5,5,5,.45) 45%,rgba(5,5,5,.08) 75%);
+  pointer-events:none;
+}
+.slide__k,.slide__t,.slide__m{position:relative;z-index:2}
 .slide__k{
   font-family:"Space Grotesk",Inter,sans-serif;
   letter-spacing:.22em;
   text-transform:uppercase;
   font-size:12px;
-  color:rgba(255,255,255,.7);
+  color:rgba(255,255,255,.78);
 }
 .slide__t{
   margin-top:10px;
@@ -419,7 +451,7 @@ section{
 .slide__m{
   margin-top:12px;
   font-size:13px;
-  color:rgba(255,255,255,.64);
+  color:rgba(255,255,255,.72);
   line-height:1.5;
 }
 
@@ -465,6 +497,27 @@ section{
   box-shadow:var(--shadow);
   padding:18px;
 }
+.glassCard__preview{
+  width:100%;
+  aspect-ratio:4/3;
+  border-radius:20px;
+  background-size:cover;
+  background-position:center;
+  border:1px solid rgba(255,255,255,.08);
+  filter:contrast(1.04) brightness(.96);
+  margin-bottom:14px;
+  overflow:hidden;
+  position:relative;
+}
+.glassCard__preview::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(500px 280px at 25% 20%,rgba(198,255,0,.12),transparent 55%),
+    linear-gradient(to top,rgba(5,5,5,.20),transparent 50%);
+  pointer-events:none;
+}
 .glassCard__title{
   font-family:"Space Grotesk",Inter,sans-serif;
   font-weight:650;
@@ -501,16 +554,29 @@ section{
   border:1px solid rgba(255,255,255,.12);
   background:rgba(16,16,16,.30);
   backdrop-filter:blur(12px);
-  padding:18px;
+  padding:16px;
   box-shadow:0 24px 80px rgba(0,0,0,.45);
   transform-style:preserve-3d;
   transition:transform .25s ease, border-color .25s ease, background .25s ease;
+  display:grid;
+  grid-template-columns:128px 1fr;
+  gap:16px;
+  align-items:center;
 }
 .panel:hover{
   transform:perspective(900px) rotateX(1.2deg) rotateY(-1.4deg) translateY(-2px);
   border-color:rgba(198,255,0,.30);
   background:rgba(198,255,0,.06);
 }
+.panel__img{
+  border-radius:20px;
+  aspect-ratio:1/1;
+  background-size:cover;
+  background-position:center;
+  border:1px solid rgba(255,255,255,.08);
+  filter:contrast(1.05) brightness(.95);
+}
+.panel__body{min-width:0}
 .panel__t{
   font-family:"Space Grotesk",Inter,sans-serif;
   font-weight:650;
@@ -1278,6 +1344,9 @@ section{
   .option{grid-template-columns:20px 22px 1fr}
   .option__amt{grid-column:3 / -1;text-align:left;margin-top:2px}
   .cartRow__thumb{grid-row:span 2}
+  .panel{grid-template-columns:1fr;gap:12px}
+  .panel__img{aspect-ratio:16/10;max-height:180px}
+  .pill__thumb{flex:0 0 56px;width:56px;height:56px;border-radius:14px}
 }
 @media (prefers-reduced-motion:reduce){
   .bg__beams,.hero__scrollLine,.reviewRow,.film__track{animation:none}
